@@ -1,0 +1,317 @@
+---
+import type { FeaturedBuild } from "../data/builds";
+
+interface Props {
+  build: FeaturedBuild;
+}
+
+const { build } = Astro.props;
+const isWordmark = build.variant === "wordmark";
+const isPhone = build.variant === "phone" || build.variant === "phone-rounded";
+const isRoundedPhone = build.variant === "phone-rounded";
+const isWide = build.variant === "wide";
+const isWindow = build.variant === "window";
+const hasShot = Boolean(build.image);
+---
+
+<section
+  id={build.id}
+  class:list={["board-card", { board: hasShot }]}
+  style={`background: ${build.bg}; color: ${build.ink};`}
+>
+  {isWordmark ? (
+    <div class="board-inner board-wordmark">
+      <h2
+        class="board-title board-title--tanglaw"
+        style={build.titleColor ? `color: ${build.titleColor};` : undefined}
+      >
+        {build.titleLines.map((line, i) => (
+          <>
+            {i > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </h2>
+      <p class="board-wordmark-copy">{build.description}</p>
+    </div>
+  ) : isPhone ? (
+    <div class="board-inner board-phone-layout">
+      <div class="board-copy board-copy--phone">
+        <h2
+          class="board-title"
+          style={build.titleColor ? `color: ${build.titleColor};` : undefined}
+        >
+          {build.titleLines.map((line, i) => (
+            <>
+              {i > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </h2>
+        {build.subhead && (
+          <p
+            class:list={[
+              "board-subhead",
+              build.id === "freshyo" ? "board-subhead--freshyo" : "board-subhead--peekpick",
+            ]}
+          >
+            {build.subhead}
+          </p>
+        )}
+        <p class="board-desc" style={build.bodyColor ? `color: ${build.bodyColor};` : undefined}>
+          {build.description}
+        </p>
+        {build.links.length > 0 && (
+          <div class="board-links">
+            {build.links.map((link) => (
+              <a href={link.href} class="board-link">{link.label}</a>
+            ))}
+          </div>
+        )}
+      </div>
+      {build.image && build.imageHref && (
+        <a
+          href={build.imageHref}
+          class:list={["shot phone-shot", { "phone-shot--rounded": isRoundedPhone }]}
+        >
+          <img src={build.image} alt={build.imageAlt || ""} class="shot-img" />
+        </a>
+      )}
+    </div>
+  ) : (
+    <div class="board-inner board-media-layout">
+      <div class:list={["board-copy", isWide ? "board-copy--wide" : "board-copy--window"]}>
+        <h2
+          class:list={["board-title", { "board-title--flow": isWindow }]}
+          style={build.titleColor ? `color: ${build.titleColor};` : undefined}
+        >
+          {build.titleLines.map((line, i) => (
+            <>
+              {i > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </h2>
+        {build.subhead && (
+          <p
+            class:list={[
+              "board-subhead",
+              isWide ? "board-subhead--ngino" : "board-subhead--flow",
+            ]}
+          >
+            {build.subhead}
+          </p>
+        )}
+        <p
+          class:list={["board-desc", { "board-desc--compact": true, "board-desc--no-links": build.links.length === 0 }]}
+          style={build.bodyColor ? `color: ${build.bodyColor};` : undefined}
+        >
+          {build.description}
+        </p>
+        {build.links.length > 0 && (
+          <div class="board-links">
+            {build.links.map((link) => (
+              <a href={link.href} class="board-link">{link.label}</a>
+            ))}
+          </div>
+        )}
+      </div>
+      {build.image && (
+        <img
+          src={build.image}
+          alt={build.imageAlt || ""}
+          class:list={["shot", isWide ? "wide-shot" : "window-shot"]}
+        />
+      )}
+    </div>
+  )}
+</section>
+
+<style>
+  .board-card {
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .board-inner {
+    box-sizing: border-box;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding-inline: var(--gutter);
+  }
+
+  .board-phone-layout {
+    padding-top: 56px;
+    padding-bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+  }
+
+  .board-media-layout {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .board-wordmark {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px 48px;
+  }
+
+  .board-copy--phone {
+    flex: 1 1 420px;
+    padding-bottom: 56px;
+  }
+
+  .board-copy--wide {
+    flex: 1 1 340px;
+  }
+
+  .board-copy--window {
+    flex: 1 1 420px;
+  }
+
+  .board-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(56px, 9vw, 124px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+
+  .board-title--flow {
+    font-size: clamp(46px, 7.4vw, 104px);
+  }
+
+  .board-title--tanglaw {
+    font-size: clamp(40px, 9vw, 124px);
+  }
+
+  .board-subhead {
+    margin: 28px 0 0;
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1.15;
+    font-weight: 700;
+    font-stretch: 85%;
+  }
+
+  .board-subhead--peekpick {
+    max-width: 14em;
+  }
+
+  .board-subhead--freshyo {
+    margin-top: 48px;
+    max-width: 18em;
+  }
+
+  .board-subhead--ngino {
+    max-width: 12em;
+  }
+
+  .board-subhead--flow {
+    max-width: 16em;
+  }
+
+  .board-desc {
+    margin: 16px 0 24px;
+    max-width: 30em;
+  }
+
+  .board-desc--compact {
+    max-width: 28em;
+  }
+
+  .board-desc--no-links {
+    margin-bottom: 0;
+  }
+
+  .board-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    font-weight: 700;
+  }
+
+  .board-link {
+    display: inline-block;
+    padding: 10px 0;
+  }
+
+  .phone-shot {
+    display: block;
+    width: 404px;
+    max-width: 100%;
+    align-self: flex-end;
+    margin-bottom: -12px;
+  }
+
+  .phone-shot--rounded {
+    border-radius: 46px 46px 0 0;
+    overflow: hidden;
+  }
+
+  .shot-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .wide-shot {
+    display: block;
+    box-sizing: border-box;
+    flex: 1 1 520px;
+    min-width: 0;
+    max-width: 100%;
+    width: 60%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 50% 0;
+    border: 1px solid #46535c;
+    border-radius: 12px;
+  }
+
+  .window-shot {
+    display: block;
+    flex: 1 1 480px;
+    min-width: 0;
+    max-width: 100%;
+    width: 50%;
+    height: auto;
+  }
+
+  .board-wordmark-copy {
+    margin: 0;
+    flex: 0 1 340px;
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 700;
+    font-stretch: 85%;
+  }
+
+  @media (max-width: 480px) {
+    .board-copy--phone,
+    .board-copy--wide,
+    .board-copy--window {
+      flex-basis: 100%;
+    }
+    .wide-shot,
+    .window-shot {
+      flex-basis: 100%;
+      width: 100%;
+    }
+    .phone-shot {
+      width: 100%;
+    }
+  }
+</style>

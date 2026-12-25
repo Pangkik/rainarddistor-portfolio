@@ -1,8 +1,8 @@
 ---
 import "../styles/global.css";
-import Sidebar from "../components/shared/Sidebar.astro";
-import Footer from "../components/shared/Footer.astro";
-import CommandPalette from "../components/shared/CommandPalette.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
 
 interface Props {
   title: string;
@@ -10,11 +10,20 @@ interface Props {
   canonicalPath: string;
   ogType?: string;
   ogImage?: string;
+  isHome?: boolean;
 }
 
-const { title, description, canonicalPath, ogType = "website", ogImage: customOgImage } = Astro.props;
-const canonicalUrl = `https://www.raingoesaway.com${canonicalPath}`;
-const ogImage = customOgImage || "https://www.raingoesaway.com/og-image.png";
+const {
+  title,
+  description,
+  canonicalPath,
+  ogType = "website",
+  ogImage: customOgImage,
+  isHome = false,
+} = Astro.props;
+
+const canonicalUrl = `${site.url}${canonicalPath}`;
+const ogImage = customOgImage || `${site.url}/og-image.png`;
 ---
 
 <!doctype html>
@@ -22,22 +31,11 @@ const ogImage = customOgImage || "https://www.raingoesaway.com/og-image.png";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* No-flash theme: set data-theme before paint from stored choice or system */}
-    <script is:inline>
-      (function () {
-        try {
-          var choice = localStorage.getItem("theme") || "system";
-          var dark = choice === "dark" ||
-            (choice === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "light");
-        }
-      })();
-    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -48,42 +46,38 @@ const ogImage = customOgImage || "https://www.raingoesaway.com/og-image.png";
     <slot name="head" />
   </head>
   <body>
-    <div class="app">
-      <Sidebar />
-      <div class="app-main">
-        <main data-pagefind-body>
-          <slot />
-        </main>
-        <Footer />
-      </div>
-    </div>
-    <CommandPalette />
+    {!isHome && <SiteHeader />}
+    <slot />
+    <Footer />
 
     <script>
-      // Progressive enhancement: mark JS available, then reveal-on-scroll.
-      // Everything is fully visible without this script.
-      document.documentElement.classList.add("js");
-      document.body.classList.add("js");
+      const DEFAULT_LABEL = "Copy my email";
+      const CHECK_SVG =
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
-      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const revealables = document.querySelectorAll("[data-reveal]");
+      const timers = new WeakMap<HTMLButtonElement, number>();
 
-      if (prefersReduced || !("IntersectionObserver" in window)) {
-        revealables.forEach((el) => el.classList.add("is-visible"));
-      } else {
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { rootMargin: "0px 0px -8% 0px", threshold: 0.1 }
-        );
-        revealables.forEach((el) => io.observe(el));
-      }
+      document.querySelectorAll<HTMLButtonElement>("[data-copy-email]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const email = btn.dataset.copyEmail || "rainard99@gmail.com";
+          const prev = timers.get(btn);
+          if (prev) window.clearTimeout(prev);
+
+          try {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) {
+              throw new Error("Clipboard unavailable");
+            }
+            await navigator.clipboard.writeText(email);
+            btn.innerHTML = `<span class="ok">${CHECK_SVG}<span>Email copied</span></span>`;
+            const id = window.setTimeout(() => {
+              btn.innerHTML = `<span>${DEFAULT_LABEL}</span>`;
+            }, 2000);
+            timers.set(btn, id);
+          } catch {
+            btn.textContent = email;
+          }
+        });
+      });
     </script>
   </body>
 </html>

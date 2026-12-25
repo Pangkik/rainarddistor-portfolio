@@ -1,0 +1,70 @@
+---
+import { site } from "../data/site";
+---
+
+<footer id="contact" class="site-footer">
+  <div class="container footer-inner">
+    <h2 class="footer-heading">Hop in.</h2>
+    <div class="footer-row">
+      <button
+        type="button"
+        class="cta footer-cta"
+        aria-live="polite"
+        data-copy-email={site.email}
+      >
+        <span>Copy my email</span>
+      </button>
+      <a href={`mailto:${site.email}`} class="footer-link">{site.email}</a>
+      <a href={site.socials.github} class="footer-link">GitHub</a>
+      <a href={site.socials.linkedin} class="footer-link">LinkedIn</a>
+      <a href={site.socials.x} class="footer-link">X</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .footer-inner {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .footer-heading {
+    margin: 0 0 20px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--yellow);
+  }
+
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .footer-cta {
+    box-sizing: border-box;
+    padding: 16px 28px;
+    margin-right: 8px;
+    background: var(--yellow);
+    color: var(--navy);
+    border-radius: 12px;
+    line-height: 1.2;
+    min-width: 228px;
+    text-align: center;
+  }
+
+  .footer-link {
+    padding: 10px 0;
+  }
+</style>

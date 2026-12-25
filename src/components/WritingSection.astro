@@ -1,0 +1,68 @@
+---
+import { getCollection } from "astro:content";
+import { featuredEssaySlugs } from "../data/site";
+
+const allPosts = await getCollection("blog");
+const bySlug = new Map(allPosts.map((post) => [post.data.slug || post.id, post]));
+const featured = featuredEssaySlugs
+  .map((slug) => bySlug.get(slug))
+  .filter((post): post is NonNullable<typeof post> => Boolean(post));
+---
+
+<section id="writing" class="container writing-section">
+  <h2 class="writing-heading">Writing on tech and policy</h2>
+  <div class="writing-list">
+    {featured.map((post) => {
+      const slug = post.data.slug || post.id;
+      return (
+        <a href={`/blog/${slug}`} class="writing-row">
+          {post.data.title}
+        </a>
+      );
+    })}
+  </div>
+  <a href="/blog" class="writing-all">All essays</a>
+</section>
+
+<style>
+  .writing-section {
+    padding-top: clamp(56px, 7vw, 96px);
+    padding-bottom: clamp(56px, 7vw, 96px);
+  }
+
+  .writing-heading {
+    margin: 0 0 24px;
+    font-size: 32px;
+    line-height: 1.1;
+    font-weight: 800;
+    font-stretch: 85%;
+  }
+
+  .writing-list {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(22px, 2.5vw, 32px);
+    line-height: 1.2;
+    font-weight: 700;
+    font-stretch: 85%;
+  }
+
+  .writing-row {
+    padding: 22px 0;
+    border-top: 2px solid var(--navy);
+    text-decoration: none;
+  }
+
+  .writing-row:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+  }
+
+  .writing-all {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 0;
+    font-weight: 700;
+  }
+</style>

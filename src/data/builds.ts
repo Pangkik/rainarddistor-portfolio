@@ -1,74 +1,143 @@
-// Software projects / apps. Ordered most-prominent first — reorder freely.
-// `live` is optional: omit it for things without a public demo (desktop apps,
-// tools that need your own API key). `code` is the GitHub repo.
+export interface BuildLink {
+  label: string;
+  href: string;
+}
 
-export const builds = [
+export interface FeaturedBuild {
+  id: string;
+  navLabel: string;
+  titleLines: string[];
+  bg: string;
+  ink: string;
+  titleColor?: string;
+  bodyColor?: string;
+  subhead?: string;
+  description: string;
+  links: BuildLink[];
+  image?: string;
+  imageAlt?: string;
+  imageHref?: string;
+  variant: "phone" | "phone-rounded" | "wide" | "window" | "wordmark";
+}
+
+export interface MoreStop {
+  name: string;
+  label: string;
+  href: string;
+}
+
+export const featuredBuilds: FeaturedBuild[] = [
   {
-    name: "PeekPick",
-    kind: "Full-stack marketplace",
-    tagline:
-      "A swipe-to-swap barter marketplace where people trade items directly, no money involved. Sustainability is the whole point.",
-    stack: ["React", "TypeScript", "Express", "SQLite"],
-    year: "2026",
-    live: "https://peek-pick-final.vercel.app",
-    code: "https://github.com/Pangkik/PeekPick_MVP",
+    id: "peekpick",
+    navLabel: "PeekPick",
+    titleLines: ["Peek", "Pick"],
+    bg: "#fde8dc",
+    ink: "#3a1518",
+    titleColor: "#00704f",
+    subhead: "Swap what you have for what you need. No money.",
+    description:
+      "A barter marketplace. I designed and built the swipe screens, the matching and the server behind them.",
+    links: [
+      { label: "Open the app", href: "https://peek-pick-final.vercel.app" },
+      { label: "See the code", href: "https://github.com/Pangkik/PeekPick_MVP" },
+    ],
+    image: "/images/peek-phone.png",
+    imageAlt: "Open PeekPick, shown here with a camera listed for swap",
+    imageHref: "https://peek-pick-final.vercel.app",
+    variant: "phone",
   },
   {
-    name: "FRESHyo",
-    kind: "Mobile app",
-    tagline:
-      "Community-reported grocery prices and five-dimension store ratings for Roxas City, so shoppers compare before they go.",
-    stack: ["Expo", "React Native", "TypeScript", "Supabase"],
-    year: "2026",
-    live: "https://freshyo.vercel.app",
-    code: "https://github.com/Pangkik/freshyo",
+    id: "freshyo",
+    navLabel: "FRESHyo",
+    titleLines: ["FRESH", "yo"],
+    bg: "#0f7a4a",
+    ink: "#ffffff",
+    subhead: "Compare grocery prices across Roxas City.",
+    description:
+      "Shoppers report what they paid and rate the store, so the next person can check before they go.",
+    links: [
+      { label: "Open the app", href: "https://freshyo.vercel.app" },
+      { label: "See the code", href: "https://github.com/Pangkik/freshyo" },
+    ],
+    image: "/images/fresh-phone.png",
+    imageAlt: "Open FRESHyo, shown here with its grocery categories",
+    imageHref: "https://freshyo.vercel.app",
+    variant: "phone-rounded",
   },
   {
-    name: "Marketing Flywheel",
-    kind: "SaaS demo",
-    tagline:
-      "A four-stage marketing-automation simulator that shows how a local business turns first-time buyers into repeat customers.",
-    stack: ["React", "Vite"],
-    year: "2026",
-    live: "https://marketing-flywheel.vercel.app",
-    code: "https://github.com/Pangkik/marketing-flywheel",
+    id: "ngino",
+    navLabel: "ngino",
+    titleLines: ["ngino"],
+    bg: "#14181f",
+    ink: "#f3f6f6",
+    bodyColor: "#c4ced2",
+    titleColor: "#35d6bd",
+    subhead: "A Mac assistant with a cat on your desktop.",
+    description:
+      "Tasks and memory are stored on the Mac, and it asks before sending anything out. Working prototype in Swift.",
+    links: [],
+    image: "/images/ngino.png",
+    imageAlt: "The ngino window with a chat, and the tuxedo cat companion beside it",
+    variant: "wide",
   },
   {
-    name: "Freelancr",
-    kind: "No-code builder",
-    tagline:
-      "A no-code builder that lets freelancers stand up a professional portfolio without touching a line of code.",
-    stack: ["Next.js", "TypeScript"],
-    year: "2026",
-    live: "https://freelancr.vercel.app",
-    code: "https://github.com/Pangkik/freelancr",
+    id: "flowdictate",
+    navLabel: "FlowDictate",
+    titleLines: ["Flow", "Dictate"],
+    bg: "#e7e8ec",
+    ink: "#17181d",
+    subhead: "Hold a key and speak. The text lands where you type.",
+    description:
+      "Voice dictation for Mac. Speech is turned into text on the computer itself.",
+    links: [
+      { label: "See the code", href: "https://github.com/Pangkik/FlowDictate" },
+    ],
+    image: "/images/flow-win.png",
+    imageAlt: "The FlowDictate window with recent dictations and the recording pill",
+    variant: "window",
+  },
+  {
+    id: "tanglaw",
+    navLabel: "TANGLAW",
+    titleLines: ["TANGLAW"],
+    bg: "#12308c",
+    ink: "#ffffff",
+    titleColor: "#ffcf1c",
+    description: "Interface design and front-end build. Details under wraps for now.",
+    links: [],
+    variant: "wordmark",
+  },
+];
+
+export const moreStops: MoreStop[] = [
+  {
+    name: "Agent Studio",
+    label: "Pixel office",
+    href: "https://github.com/Pangkik/agent-studio",
   },
   {
     name: "Content Forge",
-    kind: "AI toolbench",
-    tagline:
-      "An SEO content toolbench of thirteen AI-powered tools for ecommerce and SaaS work: fill a form, get output, copy it out.",
-    stack: ["Next.js", "TypeScript", "Anthropic API"],
-    year: "2026",
-    code: "https://github.com/Pangkik/content-forge",
+    label: "SEO tools",
+    href: "https://github.com/Pangkik/content-forge",
   },
   {
-    name: "FlowDictate",
-    kind: "macOS app",
-    tagline:
-      "A native macOS voice-dictation app: hold a key, speak, and polished text lands wherever your cursor is, fully on-device.",
-    stack: ["Swift", "macOS", "Whisper"],
-    year: "2026",
-    code: "https://github.com/Pangkik/FlowDictate",
+    name: "Marketing Flywheel",
+    label: "Demo",
+    href: "https://marketing-flywheel.vercel.app",
+  },
+  {
+    name: "Bernardo's",
+    label: "Bakery site",
+    href: "https://bernardos-virid.vercel.app",
   },
   {
     name: "Vietnam 2026",
-    kind: "Interactive story",
-    tagline:
-      "An interactive travel-story site tracing a Roxas to Manila to Sài Gòn journey, told as one scrolling narrative.",
-    stack: ["HTML", "CSS", "JavaScript"],
-    year: "2026",
-    live: "https://vn-2026-site.vercel.app",
-    code: "https://github.com/Pangkik/vietnam-2026",
+    label: "Travel story",
+    href: "https://vn-2026-site.vercel.app",
+  },
+  {
+    name: "Freelancr",
+    label: "Portfolio builder",
+    href: "https://freelancr.vercel.app",
   },
 ];

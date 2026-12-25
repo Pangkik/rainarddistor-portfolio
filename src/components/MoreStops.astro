@@ -1,0 +1,51 @@
+---
+import { moreStops } from "../data/builds";
+---
+
+<section class="container more-stops" aria-labelledby="more">
+  <h2 id="more" class="more-heading">More stops</h2>
+  <div class="more-grid">
+    {moreStops.map((stop) => (
+      <a href={stop.href} class="more-row">
+        <b>{stop.name}</b>
+        <span>{stop.label}</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .more-stops {
+    padding-top: clamp(56px, 7vw, 96px);
+  }
+
+  .more-heading {
+    margin: 0 0 24px;
+    font-size: 32px;
+    line-height: 1.1;
+    font-weight: 800;
+    font-stretch: 85%;
+  }
+
+  .more-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    column-gap: 56px;
+    font-size: 20px;
+  }
+
+  .more-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 2px solid var(--navy);
+    text-decoration: none;
+  }
+
+  .more-row:hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+</style>

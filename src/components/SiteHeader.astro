@@ -1,0 +1,21 @@
+---
+import SiteNav from "./SiteNav.astro";
+---
+
+<header class="site-header">
+  <div class="container site-header-inner">
+    <SiteNav isHome={false} />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--yellow);
+    color: var(--navy);
+  }
+
+  .site-header-inner {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+</style>

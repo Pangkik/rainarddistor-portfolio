@@ -1,28 +1,50 @@
 # Rainard Distor
 
-> Personal site of Rainard Distor, a writer and researcher working on AI governance and digital policy in Southeast Asia. Champion of the ASEAN-IPR Cybersecurity Youth Essay Competition and Philippine delegate to regional policy programs.
+> I design and build apps, and I write about the policy behind the tech. Designer and developer from the Philippines working at the intersection of tech and policy.
 
-Rainard Distor writes about AI governance, AI ethics, digital policy, and cybersecurity from a Southeast Asian and ASEAN perspective. His work focuses on communities that AI policy tends to leave out. The articles below are original analysis with cited primary sources, written for readers who want the specifics rather than the summary.
+Rainard Distor trained in classical philosophy and now builds software and writes about AI governance, digital rights, and cybersecurity in Southeast Asia.
 
 ## Pages
 
-- [Home](https://www.raingoesaway.com/): About, publications, speaking, recognition, and contact
-- [Blog](https://www.raingoesaway.com/blog): Essays on AI governance and digital policy in Southeast Asia
+- [Home](https://www.raingoesaway.com/): Featured builds, essays, highlights, and contact
+- [About](https://www.raingoesaway.com/about): Full works, speaking engagements, and recognition
+- [Writing](https://www.raingoesaway.com/blog): Essays on AI governance and digital policy in Southeast Asia
 
-## Blog articles
+## Featured builds
 
-- [Can the Philippines Regulate AI Without Losing the Filipino People in the Process?](https://www.raingoesaway.com/blog/philippines-ai-governance-sovereign-builder): How the Philippine National AI Strategy, a stalled AI Development Act, and three separate agency frameworks (DICT, DOST, DEPDev) add up to AI governance without a single accountability structure.
+- [PeekPick](https://peek-pick-final.vercel.app): A barter marketplace. Designed and built the swipe screens, the matching, and the server behind them. Source: https://github.com/Pangkik/PeekPick_MVP
+- [FRESHyo](https://freshyo.vercel.app): Compare grocery prices across Roxas City. Shoppers report what they paid and rate the store. Source: https://github.com/Pangkik/freshyo
+- ngino: A Mac assistant with a cat on your desktop. Tasks and memory are stored on the Mac, and it asks before sending anything out. Working prototype in Swift.
+- FlowDictate: Voice dictation for Mac. Speech is turned into text on the computer itself. Source: https://github.com/Pangkik/FlowDictate
+- TANGLAW: Interface design and front-end build. Details under wraps for now.
+
+## More stops
+
+- [Agent Studio](https://github.com/Pangkik/agent-studio): Pixel office
+- [Content Forge](https://github.com/Pangkik/content-forge): SEO tools
+- [Marketing Flywheel](https://marketing-flywheel.vercel.app): Demo
+- [Bernardo's](https://bernardos-virid.vercel.app): Bakery site
+- [Vietnam 2026](https://vn-2026-site.vercel.app): Travel story
+- [Freelancr](https://freelancr.vercel.app): Portfolio builder
+
+## Essays
+
+- [Can the Philippines Regulate AI Without Losing the Filipino People in the Process?](https://www.raingoesaway.com/blog/philippines-ai-governance-sovereign-builder): How the Philippine National AI Strategy, a stalled AI Development Act, and separate agency frameworks add up to AI governance without a single accountability structure.
 - [Deepfakes, Troll Farms, and a Bill That Might Criminalize the Wrong People](https://www.raingoesaway.com/blog/philippines-cybersecurity-digital-rights): Why the 2026 Digital Media Anti-False Information Act, with six to twelve year penalties, worries digital rights groups in a year when journalists were killed and 52 million credentials were breached.
 - [What Kapwa Can Teach the AI Personhood Debate](https://www.raingoesaway.com/blog/kapwa-philosophy-ai-personhood): A Filipino philosophical reading of AI moral status, using loob and kapwa to argue that relational participation, not internal properties, is the right test for personhood.
 - [The Protest Moved to a Vertical Screen: Filipino Youth Advocacy After the Streets](https://www.raingoesaway.com/blog/filipino-youth-digital-advocacy-tiktok-reddit): Research on how Filipino Gen Z uses TikTok and Instagram for real civic action, and why Facebook and Twitter no longer convert attention into it.
-- [Nobody Ranks "Fast" Anymore. This Is What Gets Content Cited by AI](https://www.raingoesaway.com/blog/ai-engine-optimization-reddit-tiktok-geo): A practical guide to Generative Engine Optimization and Answer Engine Optimization, covering why Reddit, TikTok, and structured citations now decide AI visibility.
+- [Nobody Ranks "Fast" Anymore. This Is What Gets Content Cited by AI](https://www.raingoesaway.com/blog/ai-engine-optimization-reddit-tiktok-geo): A practical guide to Generative Engine Optimization and Answer Engine Optimization, covering why Reddit, TikTok, and structured citations decide AI visibility.
+- [What ASEAN Gets Wrong About AI Governance](https://www.raingoesaway.com/blog/asean-ai-governance-what-the-region-gets-wrong): Across Southeast Asia, governments are publishing AI frameworks at a pace that suggests urgency. Most of them share the same blind spot.
 
-## Selected publications
+## Recognition highlights
 
-- PSYbersecurity: Empowering Youth to Defend Data in a Digital World, ASEAN Institute of Peace and Reconciliation, 2025
-- Wave Makers: Youth Voices for Ocean Futures, ASEAN-Australia Youth Strategic Partnership, 2026
+- 2025 Regional Champion, ASEAN-IPR Cybersecurity Youth Essay Competition
+- 2025 Philippine Delegate, ASEAN-Australia Young Leaders Forum
+- 2023 National Champion, Intellectual Property Law Debate
 
 ## Contact
 
 - Email: rainard99@gmail.com
+- GitHub: https://github.com/Pangkik
 - LinkedIn: https://www.linkedin.com/in/rainard-distor-bbb5b2a4
+- X: https://x.com/rainarddistor_

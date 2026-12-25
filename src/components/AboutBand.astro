@@ -1,0 +1,100 @@
+---
+import { aboutHighlights } from "../data/site";
+---
+
+<section id="about" class="about-band">
+  <div class="container about-inner">
+    <img
+      src="/images/portrait.jpg"
+      alt="Rainard Distor in a dark suit, standing in front of ASEAN member flags"
+      class="about-photo"
+    />
+    <div class="about-copy">
+      <h2 class="about-heading">
+        I trained in classical philosophy. Now I build software and write about its rules.
+      </h2>
+      <p class="about-body">
+        I started because I wanted to make things easier, and I'd rather make my own software than pay for something I can do myself. I write because I want ordinary people to have a say in how AI gets built, regulated and lived with.
+      </p>
+      <ul class="about-list">
+        {aboutHighlights.map((item) => (
+          <li class="about-item">
+            <b>{item.year}</b> {item.text}
+          </li>
+        ))}
+      </ul>
+      <a href="/about" class="about-more">Full works, speaking and recognition</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-band {
+    background: var(--yellow);
+    color: var(--navy);
+  }
+
+  .about-inner {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .about-photo {
+    display: block;
+    flex: 0 1 360px;
+    width: 360px;
+    max-width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+
+  .about-copy {
+    flex: 1 1 420px;
+  }
+
+  .about-heading {
+    margin: 0 0 18px;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.1;
+    font-weight: 800;
+    font-stretch: 85%;
+  }
+
+  .about-body {
+    margin: 0;
+    max-width: 34em;
+    font-size: 20px;
+  }
+
+  .about-list {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 40em;
+  }
+
+  .about-item {
+    padding: 12px 0;
+    border-top: 2px solid var(--navy);
+  }
+
+  .about-more {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 0;
+    font-weight: 700;
+  }
+
+  @media (max-width: 480px) {
+    .about-photo,
+    .about-copy {
+      flex-basis: 100%;
+      width: 100%;
+    }
+  }
+</style>
