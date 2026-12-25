@@ -75,7 +75,7 @@ export const featuredBuilds: FeaturedBuild[] = [
     subhead: "A Mac assistant with a cat on your desktop.",
     description:
       "Tasks and memory are stored on the Mac, and it asks before sending anything out. Working prototype in Swift.",
-    links: [],
+    links: [{ label: "See the code", href: "https://github.com/Pangkik/ngino" }],
     image: "/images/ngino.png",
     imageAlt: "The ngino window with a chat, and the tuxedo cat companion beside it",
     variant: "wide",

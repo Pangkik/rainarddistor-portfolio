@@ -5,7 +5,7 @@ export const awards = [
     year: "2025",
     type: "award",
     url: "https://www.facebook.com/watch/?v=2758249764562792",
-    description: "Secured 1st place out of 70+ applicants (Top 1% Performance) for outstanding research on cybersecurity's role in fostering a culture of peace in the ASEAN region.",
+    description: "Placed 1st out of 70+ applicants (Top 1%) for research on cybersecurity and peace in the ASEAN region.",
   },
   {
     title: "National Champion & Best Speaker (Preliminary Rounds)",
@@ -13,7 +13,7 @@ export const awards = [
     year: "2023",
     type: "award",
     url: "https://wvsu.edu.ph/college-of-law-declared-champion-in-intellectual-property-debate/",
-    description: "Awarded the national championship and individual honors for speaking proficiency in a high-level legal debate competition focused on intellectual property rights.",
+    description: "Won the national championship and individual speaking honors in a legal debate competition on intellectual property rights.",
   },
   {
     title: "Philippine Delegate, Young Leaders Forum (AAYLF)",
@@ -21,7 +21,7 @@ export const awards = [
     year: "2025",
     type: "scholarship/delegate",
     url: "https://www.facebook.com/share/p/1AjA8Q5Et3/",
-    description: "Selected as a Philippine representative to engage in high-level strategic dialogue on the Blue Economy, Maritime Security, and Ocean Sustainability in Cebu, Philippines.",
+    description: "Represented the Philippines in dialogues on the Blue Economy, Maritime Security, and Ocean Sustainability in Cebu, Philippines.",
   },
   {
     title: "Autumn Japan Culture Camp",
@@ -29,6 +29,6 @@ export const awards = [
     year: "2025",
     type: "scholar/delegate",
     url: "https://ayfnhq.org/scholarship-awardees-ayfn-scholarship-2025-for-asean-youth-timor-leste/",
-    description: "Chosen to represent the Philippines in Osaka, Japan; participated in intensive workshops on cross-cultural leadership and diplomatic simulations.",
+    description: "Represented the Philippines in Osaka, Japan, taking part in workshops on cross-cultural leadership and diplomatic simulations.",
   },
 ];

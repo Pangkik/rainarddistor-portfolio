@@ -14,7 +14,7 @@ Rainard Distor trained in classical philosophy and now builds software and write
 
 - [PeekPick](https://peek-pick-final.vercel.app): A barter marketplace. Designed and built the swipe screens, the matching, and the server behind them. Source: https://github.com/Pangkik/PeekPick_MVP
 - [FRESHyo](https://freshyo.vercel.app): Compare grocery prices across Roxas City. Shoppers report what they paid and rate the store. Source: https://github.com/Pangkik/freshyo
-- ngino: A Mac assistant with a cat on your desktop. Tasks and memory are stored on the Mac, and it asks before sending anything out. Working prototype in Swift.
+- ngino: A Mac assistant with a cat on your desktop. Tasks and memory are stored on the Mac, and it asks before sending anything out. Working prototype in Swift. Source: https://github.com/Pangkik/ngino
 - FlowDictate: Voice dictation for Mac. Speech is turned into text on the computer itself. Source: https://github.com/Pangkik/FlowDictate
 - TANGLAW: Interface design and front-end build. Details under wraps for now.
 
